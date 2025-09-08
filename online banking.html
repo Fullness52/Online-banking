@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Bank - Online Banking</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-green: #b3d336;
+            --primary-blue: #059cb1;
+            --accent-red: #ea3026;
+            --accent-orange: #f69221;
+            --white: #ffffff;
+            --dark-blue: #032870;
+            --bright-orange: #fe7005;
+            --light-gray: #f8f9fa;
+            --text-gray: #6c757d;
+            --border-gray: #dee2e6;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--dark-blue);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary-green);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: var(--accent-red);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c62d24;
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 0.5rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, var(--primary-green), var(--bright-orange));
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-gray);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: var(--light-gray);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: 0 0 10px rgba(5, 156, 177, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-red), var(--bright-orange));
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--accent-orange), var(--bright-orange));
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .balance-card {
+            text-align: center;
+        }
+
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-green);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        /* Transaction History */
+        .transaction-item {
+            background: var(--white);
+            border: 1px solid var(--border-gray);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .transaction-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .transaction-info {
+            flex-grow: 1;
+        }
+
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .transaction-amount.credit {
+            color: var(--primary-green);
+        }
+
+        .transaction-amount.debit {
+            color: var(--accent-red);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+            
+            .balance-amount {
+                font-size: 2rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .alert {
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .page-title {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-green), var(--primary-blue));
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .login-container, .register-container {
+            max-width: 400px;
+            margin: 5% auto;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-logo i {
+            font-size: 3rem;
+            color: var(--primary-green);
+        }
+
+        .auth-title {
+            color: var(--dark-blue);
+            font-size: 1.5rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header hidden" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    Access Bank
+                </div>
+                <div class="user-info">
+                    <span>Welcome, <strong id="username-display">User</strong></span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container hidden" id="navigation">
+        <div class="container">
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showPage('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </button>
+                <button class="nav-btn" onclick="showPage('deposit')">
+                    <i class="fas fa-plus-circle"></i> Deposit
+                </button>
+                <button class="nav-btn" onclick="showPage('withdraw')">
+                    <i class="fas fa-minus-circle"></i> Withdraw
+                </button>
+                <button class="nav-btn" onclick="showPage('transfer')">
+                    <i class="fas fa-exchange-alt"></i> Transfer
+                </button>
+                <button class="nav-btn" onclick="showPage('transactions')">
+                    <i class="fas fa-history"></i> Transactions
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Login Page -->
+        <div id="login" class="page active">
+            <div class="login-container">
+                <div class="auth-logo">
+                    <i class="fas fa-university"></i>
+                    <h2 class="auth-title">Access Bank Login</h2>
+                </div>
+                <div id="loginAlert"></div>
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password">
+                </div>
+                <button class="btn" style="width: 100%;" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Don't have an account? 
+                    <a href="#" onclick="showPage('register')" style="color: var(--primary-blue);">Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="register" class="page">
+            <div class="register-container">
+                <div class="auth-logo">
+                    <i class="fas fa-user-plus"></i>
+                    <h2 class="auth-title">Create Account</h2>
+                </div>
+                <div id="registerAlert"></div>
+                <div class="form-group">
+                    <label for="regFullName">Full Name</label>
+                    <input type="text" id="regFullName" class="form-control" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" class="form-control" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" class="form-control" placeholder="Confirm your password">
+                </div>
+                <button class="btn" style="width: 100%;" onclick="register()">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    Already have an account? 
+                    <a href="#" onclick="showPage('login')" style="color: var(--primary-blue);">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </h1>
+            
+            <div class="card balance-card">
+                <h2>Account Balance</h2>
+                <div class="balance-amount" id="balanceAmount">₦0.00</div>
+                <p>Access Bank - Ijebu Ode Branch</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3><i class="fas fa-arrow-up"></i> Total Deposits</h3>
+                    <div class="stat-value" id="totalDeposits">₦0.00</div>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-arrow-down"></i> Total Withdrawals</h3>
+                    <div class="stat-value" id="totalWithdrawals">₦0.00</div>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-exchange-alt"></i> Total Transfers</h3>
+                    <div class="stat-value" id="totalTransfers">₦0.00</div>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-history"></i> Recent Transactions</h3>
+                    <div class="stat-value" id="transactionCount">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deposit Page -->
+        <div id="deposit" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-plus-circle"></i> Deposit Money
+            </h1>
+            <div id="depositAlert"></div>
+            <div class="form-group">
+                <label for="depositAmount">Amount to Deposit</label>
+                <input type="number" id="depositAmount" class="form-control" placeholder="Enter amount" min="100" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="depositNarration">Narration</label>
+                <input type="text" id="depositNarration" class="form-control" placeholder="Enter deposit description">
+            </div>
+            <button class="btn" onclick="makeDeposit()">
+                <i class="fas fa-plus-circle"></i> Deposit
+            </button>
+        </div>
+
+        <!-- Withdraw Page -->
+        <div id="withdraw" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-minus-circle"></i> Withdraw Money
+            </h1>
+            <div id="withdrawAlert"></div>
+            <div class="form-group">
+                <label for="withdrawAmount">Amount to Withdraw</label>
+                <input type="number" id="withdrawAmount" class="form-control" placeholder="Enter amount" min="100" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="withdrawNarration">Narration</label>
+                <input type="text" id="withdrawNarration" class="form-control" placeholder="Enter withdrawal description">
+            </div>
+            <button class="btn btn-warning" onclick="makeWithdrawal()">
+                <i class="fas fa-minus-circle"></i> Withdraw
+            </button>
+        </div>
+
+        <!-- Transfer Page -->
+        <div id="transfer" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-exchange-alt"></i> Transfer Money
+            </h1>
+            <div id="transferAlert"></div>
+            <div class="form-group">
+                <label for="transferAccount">Recipient Account Number</label>
+                <input type="text" id="transferAccount" class="form-control" placeholder="Enter account number">
+            </div>
+            <div class="form-group">
+                <label for="transferBank">Recipient Bank</label>
+                <select id="transferBank" class="form-control">
+                    <option value="">Select Bank</option>
+                    <option value="Access Bank">Access Bank</option>
+                    <option value="GTBank">GTBank</option>
+                    <option value="First Bank">First Bank</option>
+                    <option value="Zenith Bank">Zenith Bank</option>
+                    <option value="UBA">UBA</option>
+                    <option value="Fidelity Bank">Fidelity Bank</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="transferAmount">Amount to Transfer</label>
+                <input type="number" id="transferAmount" class="form-control" placeholder="Enter amount" min="100" step="0.01">
+            </div>
+            <div class="form-group">
+                <label for="transferNarration">Narration</label>
+                <input type="text" id="transferNarration" class="form-control" placeholder="Enter transfer description">
+            </div>
+            <button class="btn btn-danger" onclick="makeTransfer()">
+                <i class="fas fa-exchange-alt"></i> Transfer
+            </button>
+        </div>
+
+        <!-- Transactions Page -->
+        <div id="transactions" class="page">
+            <h1 class="page-title">
+                <i class="fas fa-history"></i> Transaction History
+            </h1>
+            <div id="transactionsList">
+                <p style="text-align: center; color: var(--text-gray);">No transactions found</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data storage
+        let currentUser = null;
+        let users = {};
+        let userBalances = {};
+        let userTransactions = {};
+
+        // Default user
+        const defaultUser = {
+            email: 'oluwatobiloba@gmail.com',
+            password: 'password123',
+            fullName: 'Oluwatobiloba Adebayo',
+            phone: '+234 803 123 4567'
+        };
+
+        // Initialize application
+        function init() {
+            // Add default user if not exists
+            if (!users[defaultUser.email]) {
+                users[defaultUser.email] = defaultUser;
+                userBalances[defaultUser.email] = 50000.00;
+                userTransactions[defaultUser.email] = [
+                    {
+                        type: 'credit',
+                        amount: 50000.00,
+                        description: 'Initial deposit',
+                        date: new Date().toISOString(),
+                        balance: 50000.00
+                    }
+                ];
+            }
+            
+            // Show login page initially
+            showPage('login');
+        }
+
+        function showAlert(elementId, message, type = 'error') {
+            const alertDiv = document.getElementById(elementId);
+            alertDiv.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'error'}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                showAlert('loginAlert', 'Please fill in all fields');
+                return;
+            }
+
+            if (!users[email]) {
+                showAlert('loginAlert', 'User not found. Please register first.');
+                return;
+            }
+
+            if (users[email].password !== password) {
+                showAlert('loginAlert', 'Invalid password');
+                return;
+            }
+
+            // Successful login
+            currentUser = email;
+            document.getElementById('username-display').textContent = users[email].fullName;
+            
+            // Show authenticated sections
+            document.getElementById('header').classList.remove('hidden');
+            document.getElementById('navigation').classList.remove('hidden');
+            
+            // Show dashboard
+            showPage('dashboard');
+            updateDashboard();
+            
+            showAlert('loginAlert', 'Login successful!', 'success');
+        }
+
+        function register() {
+            const fullName = document.getElementById('regFullName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            if (!fullName || !email || !phone || !password || !confirmPassword) {
+                showAlert('registerAlert', 'Please fill in all fields');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert('registerAlert', 'Passwords do not match');
+                return;
+            }
+
+            if (users[email]) {
+                showAlert('registerAlert', 'User already exists. Please login instead.');
+                return;
+            }
+
+            // Create new user
+            users[email] = {
+                fullName,
+                email,
+                phone,
+                password
+            };
+            
+            userBalances[email] = 0.00;
+            userTransactions[email] = [];
+
+            showAlert('registerAlert', 'Account created successfully! Please login.', 'success');
+            
+            // Clear form
+            document.getElementById('regFullName').value = '';
+            document.getElementById('regEmail').value = '';
+            document.getElementById('regPhone').value = '';
+            document.getElementById('regPassword').value = '';
+            document.getElementById('regConfirmPassword').value = '';
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                showPage('login');
+            }, 2000);
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('header').classList.add('hidden');
+            document.getElementById('navigation').classList.add('hidden');
+            showPage('login');
+            
+            // Clear login form
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Remove active class from nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById(pageName).classList.add('active');
+
+            // Add active class to corresponding nav button
+            if (pageName !== 'login' && pageName !== 'register') {
+                const activeBtn = document.querySelector(`button[onclick="showPage('${pageName}')"]`);
+                if (activeBtn) {
+                    activeBtn.classList.add('active');
+                }
+            }
+
+            // Update page-specific content
+            if (pageName === 'dashboard') {
+                updateDashboard();
+            } else if (pageName === 'transactions') {
+                updateTransactionHistory();
+            }
+        }
+
+        function updateDashboard() {
+            if (!currentUser) return;
+
+            const balance = userBalances[currentUser] || 0;
+            const transactions = userTransactions[currentUser] || [];
+            
+            document.getElementById('balanceAmount').textContent = `₦${balance.toLocaleString('en-NG', {minimumFractionDigits: 2})}`;
+            
+            // Calculate totals
+            let totalDeposits = 0;
+            let totalWithdrawals = 0;
+            let totalTransfers = 0;
+            
+            transactions.forEach(t => {
+                if (t.type === 'credit' && !t.description.includes('Transfer from')) {
+                    totalDeposits += t.amount;
+                } else if (t.type === 'debit' && t.description.includes('Withdrawal')) {
+                    totalWithdrawals += t.amount;
+                } else if (t.type === 'debit' && t.description.includes('Transfer to')) {
+                    totalTransfers += t.amount;
+                }
+            });
+            
+            document.getElementById('totalDeposits').textContent = `₦${totalDeposits.toLocaleString('en-NG', {minimumFractionDigits: 2})}`;
+            document.getElementById('totalWithdrawals').textContent = `₦${totalWithdrawals.toLocaleString('en-NG', {minimumFractionDigits: 2})}`;
+            document.getElementById('totalTransfers').textContent = `₦${totalTransfers.toLocaleString('en-NG', {minimumFractionDigits: 2})}`;
+            document.getElementById('transactionCount').textContent = transactions.length;
+        }
+
+        function makeDeposit() {
+            if (!currentUser) return;
+
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const narration = document.getElementById('depositNarration').value || 'Deposit';
+
+            if (!amount || amount < 100) {
+                showAlert('depositAlert', 'Please enter a valid amount (minimum ₦100)');
+                return;
+            }
+
+            // Update balance
+            userBalances[currentUser] = (userBalances[currentUser] || 0) + amount;
+            
+            // Add transaction
+            if (!userTransactions[currentUser]) {
+                userTransactions[currentUser] = [];
+            }
+            
+            userTransactions[currentUser].unshift({
+                type: 'credit',
+                amount: amount,
+                description: narration,
+                date: new Date().toISOString(),
+                balance: userBalances[currentUser]
+            });
+
+            showAlert('depositAlert', `Successfully deposited ₦${amount.toLocaleString('en-NG', {minimumFractionDigits: 2})}`, 'success');
+            
+            // Clear form
+            document.getElementById('depositAmount').value = '';
+            document.getElementById('depositNarration').value = '';
+            
+            updateDashboard();
+        }
+
+        function makeWithdrawal() {
+            if (!currentUser) return;
+
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const narration = document.getElementById('withdrawNarration').value || 'Withdrawal';
+
+            if (!amount || amount < 100) {
+                showAlert('withdrawAlert', 'Please enter a valid amount (minimum ₦100)');
+                return;
+            }
+
+            const currentBalance = userBalances[currentUser] || 0;
+            if (amount > currentBalance) {
+                showAlert('withdrawAlert', 'Insufficient balance');
+                return;
+            }
+
+            // Update balance
+            userBalances[currentUser] = currentBalance - amount;
+            
+            // Add transaction
+            if (!userTransactions[currentUser]) {
+                userTransactions[currentUser] = [];
+            }
+            
+            userTransactions[currentUser].unshift({
+                type: 'debit',
+                amount: amount,
+                description: `Withdrawal - ${narration}`,
+                date: new Date().toISOString(),
+                balance: userBalances[currentUser]
+            });
+
+            showAlert('withdrawAlert', `Successfully withdrew ₦${amount.toLocaleString('en-NG', {minimumFractionDigits: 2})}`, 'success');
+            
+            // Clear form
+            document.getElementById('withdrawAmount').value = '';
+            document.getElementById('withdrawNarration').value = '';
+            
+            updateDashboard();
+        }
+
+        function makeTransfer() {
+            if (!currentUser) return;
+
+            const accountNumber = document.getElementById('transferAccount').value;
+            const bank = document.getElementById('transferBank').value;
+            const amount = parseFloat(document.getElementById('transferAmount').value);
+            const narration = document.getElementById('transferNarration').value || 'Transfer';
+
+            if (!accountNumber || !bank || !amount) {
+                showAlert('transferAlert', 'Please fill in all fields');
+                return;
+            }
+
+            if (amount < 100) {
+                showAlert('transferAlert', 'Minimum transfer amount is ₦100');
+                return;
+            }
+
+            const currentBalance = userBalances[currentUser] || 0;
+            if (amount > currentBalance) {
+                showAlert('transferAlert', 'Insufficient balance');
+                return;
+            }
+
+            // Update balance
+            userBalances[currentUser] = currentBalance - amount;
+            
+            // Add transaction
+            if (!userTransactions[currentUser]) {
+                userTransactions[currentUser] = [];
+            }
+            
+            userTransactions[currentUser].unshift({
+                type: 'debit',
+                amount: amount,
+                description: `Transfer to ${accountNumber} (${bank}) - ${narration}`,
+                date: new Date().toISOString(),
+                balance: userBalances[currentUser]
+            });
+
+            showAlert('transferAlert', `Successfully transferred ₦${amount.toLocaleString('en-NG', {minimumFractionDigits: 2})} to ${accountNumber}`, 'success');
+            
+            // Clear form
+            document.getElementById('transferAccount').value = '';
+            document.getElementById('transferBank').value = '';
+            document.getElementById('transferAmount').value = '';
+            document.getElementById('transferNarration').value = '';
+            
+            updateDashboard();
+        }
+
+        function updateTransactionHistory() {
+            if (!currentUser) return;
+
+            const transactions = userTransactions[currentUser] || [];
+            const transactionsList = document.getElementById('transactionsList');
+            
+            if (transactions.length === 0) {
+                transactionsList.innerHTML = '<p style="text-align: center; color: var(--text-gray);">No transactions found</p>';
+                return;
+            }
+
+            let html = '';
+            transactions.forEach((transaction, index) => {
+                const date = new Date(transaction.date);
+                const formattedDate = date.toLocaleDateString('en-NG', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                html += `
+                    <div class="transaction-item">
+                        <div class="transaction-info">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div>
+                                    <strong>${transaction.description}</strong>
+                                    <br>
+                                    <small style="color: var(--text-gray);">${formattedDate}</small>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="transaction-amount ${transaction.type}">
+                                        ${transaction.type === 'credit' ? '+' : '-'}₦${transaction.amount.toLocaleString('en-NG', {minimumFractionDigits: 2})}
+                                    </div>
+                                    <small style="color: var(--text-gray);">Balance: ₦${transaction.balance.toLocaleString('en-NG', {minimumFractionDigits: 2})}</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            transactionsList.innerHTML = html;
+        }
+
+        // Initialize the application when page loads
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Add Enter key support for login form
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const currentPage = document.querySelector('.page.active').id;
+                if (currentPage === 'login') {
+                    login();
+                } else if (currentPage === 'register') {
+                    register();
+                }
+            }
+        });
+
+        // Add some demo functionality - auto-fill login for demo purposes
+        setTimeout(() => {
+            if (document.getElementById('login').classList.contains('active')) {
+                document.getElementById('loginEmail').value = 'oluwatobiloba@gmail.com';
+                document.getElementById('loginPassword').value = 'password123';
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
